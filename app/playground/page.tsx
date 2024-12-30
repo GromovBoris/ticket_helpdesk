@@ -25,11 +25,11 @@ export default function Home() {
                 <li key={link}>
                   <Link href={link}>{link}</Link>
                 </li>
-              )),
+              ))
             )}
           </ul>
         </div>
-      </main>
+      </main>{" "}
     </>
   );
 }

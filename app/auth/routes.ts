@@ -3,6 +3,5 @@ export enum AuthRoute {
 
   signIn = "/auth/sign_in",
   signUp = "/auth/sign_up",
-
   notFound = "/auth/404",
 }
