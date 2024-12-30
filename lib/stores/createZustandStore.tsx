@@ -1,10 +1,16 @@
 "use client";
-import React, { createContext, ReactNode, useContext, useRef } from "react";
+import React, {
+  createContext,
+  type JSX,
+  ReactNode,
+  useContext,
+  useRef,
+} from "react";
 import { create, StoreApi, useStore } from "zustand";
 import { persist, PersistOptions } from "zustand/middleware";
 
 export type ZustandStoreInitializer<T> = (
-  set: (partial: T | ((state: T) => T | Partial<T>), replace?: boolean) => void,
+  set: (partial: T | ((state: T) => T | Partial<T>), replace?: false) => void,
 ) => T;
 
 interface StoreCreatorResult<T> {
@@ -30,7 +36,7 @@ export const createZustandStore = <T extends Record<string, unknown>>(
     initialState,
     persistOptionsOverride,
   }) => {
-    const storeRef = useRef<StoreApi<T>>();
+    const storeRef = useRef<StoreApi<T> | null>(null);
 
     if (!storeRef.current) {
       const storeCreator: ZustandStoreInitializer<T> = (set) => ({

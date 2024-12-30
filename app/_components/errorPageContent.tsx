@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { Button } from "~/components/ui/button";
 
 export type TErrorPageProps = {
-  error: { digest?: string } & Error;
+  error: Error & { digest?: string };
   reset: () => void;
 };
 
