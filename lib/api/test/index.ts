@@ -1,5 +1,7 @@
 import axios from "axios";
 
+import { API_BASE_URL } from "~/lib/constants/common";
+
 export const testRoutes = {
   users: "/api/v1/users",
   user: "/api/v1/user",
@@ -7,7 +9,7 @@ export const testRoutes = {
 };
 
 const testClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
+  baseURL: API_BASE_URL,
   headers: {
     // some headers
   },
