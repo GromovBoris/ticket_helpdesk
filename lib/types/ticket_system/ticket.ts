@@ -38,3 +38,15 @@ export interface Ticket {
     timestamp: string;
   }[];
 }
+
+export interface TicketFormProps {
+  onSubmit: (ticket: Ticket) => void;
+  departments: string[];
+  deals: { id: string; name: string }[];
+}
+
+export type Department = "Deals" | "KYC" | "Payment" | "Support" | "General";
+
+export interface TicketListProps {
+  tickets: Ticket[];
+}

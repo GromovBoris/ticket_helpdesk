@@ -8,6 +8,8 @@
   "rules": {
     "perfectionist/sort-objects": "off",
     "perfectionist/sort-union-types": "off",
-    "perfectionist/sort-enums": "off"
+    "perfectionist/sort-enums": "off",
+    "space-before-function-paren": ["error", "always"],
+    "comma-spacing": ["error", { "before": false, "after": true }]
   }
 }
