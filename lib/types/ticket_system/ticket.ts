@@ -1,48 +1,48 @@
 export interface Ticket {
-  ticket_id: string;
-  priority: "Low" | "Medium" | "High";
-  status: "Open" | "Progress" | "Resolved" | "Closed";
-  user_id: string;
-  deal_id: string;
-  department: "Deals" | "KYC" | "Payment" | "Support" | "General";
-  related_deal_id: string | null;
-  description: string;
-  created_at: string;
-  updated_at: string;
-
-  comments: {
-    comment_id: string;
-    user_id: string;
-    text: string;
-    timestamp: string;
-  }[];
-
   attachments: {
     file_id: string;
     file_name: string;
-    file_type: string;
     file_size: number;
+    file_type: string;
   }[];
-
+  comments: {
+    comment_id: string;
+    text: string;
+    timestamp: string;
+    user_id: string;
+  }[];
+  created_at: string;
+  deal_id: string;
+  department: "Deals" | "KYC" | "Payment" | "Support" | "General";
+  description: string;
   history: {
     change_timestamp: string;
     field_changed: string;
-    old_value: string;
     new_value: string;
+    old_value: string;
   }[];
-
+  priority: "Low" | "Medium" | "High";
+  related_deal_id: string | null;
   responses: {
-    response_id: string;
     moderator_id: string;
+    response_id: string;
     text: string;
     timestamp: string;
   }[];
+
+  status: "Open" | "Progress" | "Resolved" | "Closed";
+
+  ticket_id: string;
+
+  updated_at: string;
+
+  user_id: string;
 }
 
 export interface TicketFormProps {
-  onSubmit: (ticket: Ticket) => void;
-  departments: string[];
   deals: { id: string; name: string }[];
+  departments: string[];
+  onSubmit: (ticket: Ticket) => void;
 }
 
 export type Department = "Deals" | "KYC" | "Payment" | "Support" | "General";

@@ -13,7 +13,7 @@ export function Loader({ alignVertical, className }: TLoaderProps) {
       className={cn(
         "mx-auto my-2",
         { "grid grow items-center": alignVertical },
-        className
+        className,
       )}
     >
       <Loader2 className={"w-12 animate-spin text-blue-500"} />
