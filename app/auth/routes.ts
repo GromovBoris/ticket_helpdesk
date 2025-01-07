@@ -5,4 +5,6 @@ export enum AuthRoute {
   signUp = "/auth/sign_up",
   notFound = "/auth/404",
   tickets = "/auth/tickets",
+
+  mock = "/auth/mock",
 }
