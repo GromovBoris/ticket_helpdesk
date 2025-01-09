@@ -1,7 +1,7 @@
 "use client";
 
-import { Ticket } from "~/lib/types/ticket_system/ticket";
-import TicketForm from "../../../auth/_components/ticket-system/ticketForm";
+import { Ticket } from "~/app/_components/ticket-system/types/ticket_system/ticket";
+import TicketForm from "../../../_components/ticket-system/ticketForm";
 
 export default function Page() {
   return (

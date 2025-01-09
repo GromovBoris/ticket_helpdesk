@@ -1,4 +1,9 @@
-export interface Ticket {
+export type TDeal = {
+  id: number;
+  name: string;
+};
+
+export interface ITicket {
   attachments: {
     file_id: string;
     file_name: string;
@@ -29,24 +34,20 @@ export interface Ticket {
     text: string;
     timestamp: string;
   }[];
-
   status: "Open" | "Progress" | "Resolved" | "Closed";
-
   ticket_id: string;
-
   updated_at: string;
-
   user_id: string;
 }
 
-export interface TicketFormProps {
-  deals: { id: string; name: string }[];
+export interface ITicketFormProps {
+  deals: { id: number; name: string }[];
   departments: string[];
-  onSubmit: (ticket: Ticket) => void;
+  onSubmit: (ticket: ITicket) => void;
 }
 
-export type Department = "Deals" | "KYC" | "Payment" | "Support" | "General";
-
-export interface TicketListProps {
-  tickets: Ticket[];
+export interface ITicketListProps {
+  tickets: ITicket[];
 }
+
+export type TDepartment = "Deals" | "KYC" | "Payment" | "Support" | "General";
