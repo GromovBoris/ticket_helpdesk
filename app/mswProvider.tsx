@@ -20,6 +20,7 @@ const mockingEnabledPromise =
         });
         worker.use(...handlers);
 
+        // eslint-disable-next-line no-console
         console.log(worker.listHandlers());
       })
     : Promise.resolve();

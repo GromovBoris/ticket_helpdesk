@@ -19,6 +19,7 @@ if (
   process.env.NEXT_RUNTIME === "nodejs" &&
   process.env.NEXT_PUBLIC_MSW_API_MOCKING === "true"
 ) {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { server } = require("~/mswMocks/server");
   server.listen();
 }
