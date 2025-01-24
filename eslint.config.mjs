@@ -6,10 +6,11 @@ const compat = new FlatCompat({
   baseDirectory: fileURLToPath(new URL(".", import.meta.url)),
 });
 
-export default [
+const config = [
   ...compat.config({
     extends: [
       "next/core-web-vitals",
+      "plugin:@typescript-eslint/recommended",
       "plugin:prettier/recommended",
       "plugin:tailwindcss/recommended",
       "plugin:perfectionist/recommended-natural-legacy",
@@ -18,6 +19,16 @@ export default [
       "perfectionist/sort-objects": "off",
       "perfectionist/sort-union-types": "off",
       "perfectionist/sort-enums": "off",
+      "no-console": ["error", { allow: ["warn", "error"] }],
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { vars: "all", args: "after-used", ignoreRestSiblings: true },
+      ],
+      "react/jsx-no-undef": "error",
+      "react/prop-types": "off",
+      "react/no-unused-prop-types": "warn",
     },
   }),
 ];
+
+export default config;
