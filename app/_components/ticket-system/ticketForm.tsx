@@ -1,30 +1,32 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
-import Selector from "./components/selector";
 import Block from "./components/block";
-import { ITicketFormProps, TData } from "./types/ticket";
 import Input from "./components/input";
-import dealsDataJson from "../../auth/mock/deals.json";
-import depsDataJson from "../../auth/mock/deps.json";
+import Selector from "./components/selector";
+import { ITicketFormProps, TData } from "./types/ticket";
 
-const TicketForm: React.FC<ITicketFormProps> = ({ onSubmit, deps, deals }) => {
+const TicketForm: React.FC<ITicketFormProps> = ({ onSubmit }) => {
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [theme, setTheme] = useState<string>("");
   const [department, setDepartment] = useState<string>("");
   const [dealId, setDeal] = useState<number>(0);
   const [description, setDescription] = useState<string>("");
-
-  const [dealsData, setDealsData] = useState<TData[]>([]);
-  const [depsData, setDepsData] = useState<TData[]>([]);
   const [selectedDeal, setSelectedDeal] = useState<string>("");
   const [selectedDept, setSelectedDept] = useState<string>("");
+  const [depsData, setDepsData] = useState<TData[]>([]);
+  const [dealsData, setDealsData] = useState<TData[]>([]);
 
   useEffect(() => {
-    setDealsData(dealsDataJson.deals);
-    setDepsData(depsDataJson.deps);
+    fetch("/api/deps")
+      .then((response) => response.json())
+      .then((data) => setDepsData(data));
+
+    fetch("/api/deals")
+      .then((response) => response.json())
+      .then((data) => setDealsData(data));
   }, []);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -61,47 +63,47 @@ const TicketForm: React.FC<ITicketFormProps> = ({ onSubmit, deps, deals }) => {
     >
       <Block>
         <Input
-          type="name"
-          placeholder="Name Surname"
-          value={name}
           onChange={(e) => setName(e.target.value)}
+          placeholder="Name Surname"
           required
+          type="name"
+          value={name}
         />
         <Input
-          type="email"
-          placeholder="E-mail"
-          value={email}
           onChange={(e) => setEmail(e.target.value)}
+          placeholder="E-mail"
           required
+          type="email"
+          value={email}
         />
       </Block>
 
       <Block>
         <Selector
-          options={depsData}
-          value={selectedDept}
           onChange={(value) => setSelectedDept(value)}
-          placeholder="Select Department"
           optionLabel={(dept) => dept.name}
+          options={depsData}
           optionValue={(dept) => dept.id}
+          placeholder="Select Department"
+          value={selectedDept}
         />
         <Selector
-          options={dealsData}
-          value={selectedDeal}
           onChange={(value) => setSelectedDeal(value)}
-          placeholder="Select Deal"
           optionLabel={(deal) => deal.name}
+          options={dealsData}
           optionValue={(deal) => deal.id}
+          placeholder="Select Deal"
+          value={selectedDeal}
         />
       </Block>
 
       <Block>
         <Input
-          type="text"
-          placeholder="Theme of Ticket"
-          value={theme}
           onChange={(e) => setTheme(e.target.value)}
+          placeholder="Theme of Ticket"
           required
+          type="text"
+          value={theme}
         />
       </Block>
 

@@ -12,10 +12,10 @@ const Selector = <T,>({
 }: ISelectorProps<T>) => {
   return (
     <select
-      className="mb-4 m-3 w-full rounded border border-gray-300 p-2 focus:outline-none focus:ring focus:ring-blue-500"
+      className="m-3 mb-4 w-full rounded border border-gray-300 p-2 focus:outline-none focus:ring focus:ring-blue-500"
       onChange={(e) => onChange(e.target.value)}
-      value={value}
       required
+      value={value}
     >
       <option value="">{placeholder}</option>
       {options.map((option) => (

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { ITicket, ITicketListProps } from "./types/ticket";
+import { ITicketListProps } from "./types/ticket";
 
 const TicketList: React.FC<ITicketListProps> = ({ tickets }) => (
   <ul>

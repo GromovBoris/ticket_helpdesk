@@ -1,4 +1,5 @@
-import React, { ReactNode } from "react";
+import React from "react";
+
 import { IBlockProps } from "../types/ticket";
 
 const Block: React.FC<IBlockProps> = ({ children }) => {

@@ -1,4 +1,5 @@
 import React from "react";
+
 import { IInputProps } from "../types/ticket";
 
 const Input: React.FC<IInputProps> = ({
@@ -9,12 +10,12 @@ const Input: React.FC<IInputProps> = ({
   required,
 }) => (
   <input
-    className="mb-4 m-3 w-full rounded border border-gray-300 p-2 focus:outline-none focus:ring focus:ring-blue-500"
-    type={type}
-    placeholder={placeholder}
-    value={value}
+    className="m-3 mb-4 w-full rounded border border-gray-300 p-2 focus:outline-none focus:ring focus:ring-blue-500"
     onChange={onChange}
+    placeholder={placeholder}
     required={required}
+    type={type}
+    value={value}
   />
 );
 

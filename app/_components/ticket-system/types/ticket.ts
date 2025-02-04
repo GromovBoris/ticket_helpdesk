@@ -1,5 +1,26 @@
 import { ReactNode } from "react";
 
+export interface IBlockProps {
+  children: ReactNode;
+}
+
+export interface IInputProps {
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  placeholder?: string;
+  required?: boolean;
+  type?: string;
+  value: string;
+}
+
+export interface ISelectorProps<T> {
+  onChange: (value: string) => void;
+  optionLabel: (option: T) => string;
+  options: T[];
+  optionValue: (option: T) => number;
+  placeholder?: string;
+  value: string;
+}
+
 export interface ITicket {
   attachments: {
     file_id: number;
@@ -47,28 +68,7 @@ export interface ITicketListProps {
   tickets: ITicket[];
 }
 
-export interface IInputProps {
-  type?: string;
-  placeholder?: string;
-  value: string;
-  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  required?: boolean;
-}
-
-export interface ISelectorProps<T> {
-  options: T[];
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  optionLabel: (option: T) => string;
-  optionValue: (option: T) => number;
-}
-
 export type TData = {
   id: number;
   name: string;
 };
-
-export interface IBlockProps {
-  children: ReactNode;
-}
